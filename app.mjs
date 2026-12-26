@@ -262,7 +262,7 @@ function drawSquare(g,project,mode){
     const angleA1=project(.39*Math.cos(diagonalAngle/2),.39*Math.sin(diagonalAngle/2));
     const angleA2=project(.39*Math.cos((diagonalAngle+Math.PI/2)/2),.39*Math.sin((diagonalAngle+Math.PI/2)/2));
     const angleC1=project(1+.39*Math.cos(Math.PI+diagonalAngle/2),g.t+.39*Math.sin(Math.PI+diagonalAngle/2));
-    const angleC2=project(1+.39*Math.cos((2.5*Math.PI+diagonalAngle)/2),g.t+.39*Math.sin((3*Math.PI+diagonalAngle)/2));
+    const angleC2=project(1+.39*Math.cos((2.5*Math.PI+diagonalAngle)/2),g.t+.39*Math.sin((2.5*Math.PI+diagonalAngle)/2));
     out+=textAt(fmt.format(diagonalAngle/DEG)+'°',angleA1,0,-2,'angle-label');
     out+=textAt(fmt.format(90-diagonalAngle/DEG)+'°',angleA2,0,-2,'angle-label');
     out+=textAt(fmt.format(diagonalAngle/DEG)+'°',angleC1,0,5,'angle-label');

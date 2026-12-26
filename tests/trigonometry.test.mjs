@@ -60,7 +60,7 @@ test('toplam, fark ve çarpımın trigonometrik özdeşlikleri',()=>{
 });
 
 test('özel açı tablosunda tanımsız paydalar belirtilir',()=>{
-  assert.deepEqual(SPECIAL_ANGLES.map(item=>item.angle),[0,30,45,60,90,180,270,360]);
+  assert.deepEqual(SPECIAL_ANGLES.map(item=>item.angle),[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360]);
   const row=angle=>SPECIAL_ANGLES.find(value=>value.angle===angle);
   assert.equal(row(30).sin,'1/2');
   assert.equal(row(45).cos,'√2/2');
@@ -144,5 +144,25 @@ test('yay uzunluğu doğrudan turuncu yayda ve yarıçap tek ondalıkla görün�
     const x=Number(label[1]),y=Number(label[2]);
     assert.ok(x>=0&&x+138<=640,'yay etiketi yatay sınırlar içinde');
     assert.ok(y>=0&&y+30<=300,'yay etiketi düşey sınırlar içinde');
+  }
+});
+
+// Tablodaki tam değer metinleri gerçek sin/cos/tan/cot değerleriyle karşılaştırılır.
+function exact(textValue){
+  if(textValue==='Tanımsız')return null;
+  const sign=textValue.startsWith('−')?-1:1;
+  const body=textValue.replace('−','');
+  const [num,den]=body.split('/');
+  const part=num==='√2'?Math.SQRT2:num==='√3'?Math.sqrt(3):Number(num);
+  return sign*part/(den?Number(den):1);
+}
+test('özel açı tablosundaki her tam değer doğrudur',()=>{
+  for(const row of SPECIAL_ANGLES){
+    const t=trigAt(row.angle);
+    for(const key of ['sin','cos','tan','cot']){
+      const expected=exact(row[key]);
+      if(expected===null)assert.equal(t[key],null,row.angle+'° '+key);
+      else assert.ok(Math.abs(t[key]-expected)<1e-9,row.angle+'° '+key+': '+row[key]);
+    }
   }
 });

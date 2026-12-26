@@ -176,3 +176,8 @@ main{grid-column:2;grid-row:2}
   .chapter-long{display:none}
   .chapter-short{display:inline}
 }
+/* Beş bölüm bağlantısı dar ekranda yatay kaydırılır; logo hiç sıkışmaz. */
+.site-navbar .brand{flex-shrink:0}
+.chapter-links{min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chapter-links::-webkit-scrollbar{display:none}
+@media(max-width:600px){.chapter-links{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);padding:0 10px}}

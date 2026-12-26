@@ -8,6 +8,7 @@ const tr=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:3,maximumFractionD
 const fmt=value=>tr.format(clean(value));
 const trOneDecimal=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
 const fmtOneDecimal=value=>trOneDecimal.format(clean(value));
+const fmtAngle=value=>Math.abs(value-Math.round(value))<1e-9?String(Math.round(value)):fmtOneDecimal(value);
 
 export function trigAt(angleDeg){
   const angle=clamp(angleDeg,0,360),radians=angle*DEG;
@@ -57,8 +58,17 @@ export const SPECIAL_ANGLES=[
   {angle:45, sin:'√2/2',cos:'√2/2', tan:'1',    cot:'1'},
   {angle:60, sin:'√3/2',cos:'1/2',   tan:'√3',   cot:'√3/3'},
   {angle:90, sin:'1',   cos:'0',     tan:'Tanımsız',cot:'0'},
+  {angle:120,sin:'√3/2',cos:'−1/2',tan:'−√3',cot:'−√3/3'},
+  {angle:135,sin:'√2/2',cos:'−√2/2',tan:'−1',cot:'−1'},
+  {angle:150,sin:'1/2',cos:'−√3/2',tan:'−√3/3',cot:'−√3'},
   {angle:180,sin:'0',   cos:'−1',    tan:'0',    cot:'Tanımsız'},
+  {angle:210,sin:'−1/2',cos:'−√3/2',tan:'√3/3',cot:'√3'},
+  {angle:225,sin:'−√2/2',cos:'−√2/2',tan:'1',cot:'1'},
+  {angle:240,sin:'−√3/2',cos:'−1/2',tan:'√3',cot:'√3/3'},
   {angle:270,sin:'−1',  cos:'0',     tan:'Tanımsız',cot:'0'},
+  {angle:300,sin:'−√3/2',cos:'1/2',tan:'−√3',cot:'−√3/3'},
+  {angle:315,sin:'−√2/2',cos:'√2/2',tan:'−1',cot:'−1'},
+  {angle:330,sin:'−1/2',cos:'√3/2',tan:'−√3/3',cot:'−√3'},
   {angle:360,sin:'0',   cos:'1',     tan:'0',    cot:'Tanımsız'}
 ];
 
@@ -180,7 +190,7 @@ export function renderGraph(kind,angleDeg){
   out+=line(cx,cy,ux,cy,kind==='cos'?'#12a59a':'#aeb8d7',kind==='cos'?5:3);
   out+=line(ux,cy,ux,uy,kind==='sin'?'#e89455':'#aeb8d7',kind==='sin'?5:3);
   out+=dot(ux,uy,blue,5);
-  out+=text(cx,242,'α = '+fmt(g.referenceAngle)+'° (referans)','#838ca7',11);
+  out+=text(cx,242,'α = '+fmtAngle(g.referenceAngle)+'° (referans)','#838ca7',11);
   out+=text(cx,20,'Birim çember','#55638e',14,'middle',780);
   return out;
 }
@@ -259,7 +269,7 @@ if(typeof document!=='undefined'){
       const sine=kind==='sin-graph',g=trigAt(angle);
       svg.innerHTML=renderGraph(sine?'sin':'cos',angle);
       main.textContent=(sine?'sin ':'cos ')+angle+'° = '+fmt(sine?g.sin:g.cos);
-      detail.textContent='Referans açı: '+fmt(g.referenceAngle)+'° · '+(sine?'|karşı| / 1 = ':'|komşu| / 1 = ')+fmt(Math.abs(sine?g.sin:g.cos));
+      detail.textContent='Referans açı: '+fmtAngle(g.referenceAngle)+'° · '+(sine?'|karşı| / 1 = ':'|komşu| / 1 = ')+fmt(Math.abs(sine?g.sin:g.cos));
     }else{
       const g=expressionAt(kind,angle);
       svg.innerHTML=renderExpression(kind,angle);
